@@ -1,0 +1,153 @@
+---
+import Base from '@/layouts/Base.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+
+const services = [
+  {
+    n: '01',
+    title: 'Residential Architecture',
+    tagline: 'Homes that belong to their land.',
+    desc: 'A home is the most intimate expression of how we want to live. We design houses not as assembled products but as organisms shaped by site, light, wind, and the rhythms of the people who inhabit them.',
+    img: 'https://www.vasthukamarchitects.com/images/L1.jpg',
+    offerings: ['New build residential: bungalows, villas, apartments', 'Home extensions and renovations', 'Courtyard and passive-cooling design', 'Heritage and ancestral home restoration', 'Vastu Shastra integration on request'],
+    materials: ['Laterite', 'Lime Plaster', 'Reclaimed Timber', 'Mud Brick'],
+  },
+  {
+    n: '02',
+    title: 'Commercial Design',
+    tagline: 'Workplaces that inspire and endure.',
+    desc: 'Commercial architecture should do more than house a business. It should project values, cultivate productivity, and make a meaningful contribution to its streetscape through intelligent spatial planning and lasting material quality.',
+    img: 'https://www.vasthukamarchitects.com/images/L2.jpg',
+    offerings: ['Office campuses and co-working spaces', 'Retail and hospitality interiors', 'Mixed-use commercial buildings', 'Industrial and agri-commercial facilities', 'Adaptive reuse of existing structures'],
+    materials: ['Exposed Concrete', 'Bamboo Joinery', 'Iron and Steel', 'Local Stone'],
+  },
+  {
+    n: '03',
+    title: 'Interior Architecture',
+    tagline: 'Inside made inseparable from outside.',
+    desc: 'Interior work at Vasthukam is not decoration applied after construction. It is designed simultaneously, as part of the same spatial logic. Materials transition seamlessly from exterior to interior. Light is sculpted.',
+    img: 'https://www.vasthukamarchitects.com/images/L3.jpg',
+    offerings: ['Residential interiors from scratch', 'Commercial interior fit-outs', 'Custom joinery and furniture design', 'Lighting curation and specification', 'Art integration and surface treatments'],
+    materials: ['Teak and Rosewood', 'Handmade Tiles', 'Woven Cane', 'Limewash'],
+  },
+  {
+    n: '04',
+    title: 'Sustainable Consulting',
+    tagline: 'Environmental performance, by design.',
+    desc: "For clients working with other architects or on existing buildings, we offer consulting on passive design strategies, material selection, water harvesting, and solar orientation to reduce environmental impact.",
+    img: 'https://www.vasthukamarchitects.com/images/L4.jpg',
+    offerings: ['Passive cooling and ventilation strategy', 'Material environmental audit', 'Rainwater harvesting design', 'Solar orientation analysis', 'GRIHA / LEED documentation support'],
+    materials: ['Passive Cooling', 'Solar Analysis', 'Water Systems', 'Green Ratings'],
+  },
+];
+---
+
+<Base
+  title="Services"
+  description="Vasthukam offers residential architecture, commercial design, interior architecture, and sustainable consulting across Kerala."
+>
+  <Navigation />
+
+  <!-- HERO -->
+  <section style="padding-top: clamp(7rem,15vw,11rem); padding-bottom: clamp(3rem,6vw,5rem); background: var(--color-warm); border-bottom: 1px solid var(--color-border);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;" class="anim-fade-in">
+        <span class="rule"></span>
+        <span class="label">Services</span>
+      </div>
+      <h1 class="anim-fade-up delay-100" style="font-family: var(--font-serif); font-size: clamp(3rem,8vw,7rem); font-weight: 300; color: var(--color-ink); line-height: 0.95; letter-spacing: -0.03em; max-width: 18ch;">
+        What we<br /><em style="font-style: italic; color: var(--color-gold);">create</em>
+      </h1>
+    </div>
+  </section>
+
+  <!-- SERVICE SECTIONS -->
+  {services.map((s, i) => (
+    <section
+      style={`background: ${i % 2 === 0 ? 'var(--color-page)' : 'var(--color-warm)'}; border-bottom: 1px solid var(--color-border); padding-block: clamp(4rem,9vw,7rem);`}
+    >
+      <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+        <div style={`display: grid; grid-template-columns: 1fr; gap: clamp(3rem,6vw,5rem); align-items: start;`} class={i % 2 === 0 ? 'srv-grid-ltr' : 'srv-grid-rtl'}>
+
+          <!-- Text side -->
+          <div style={i % 2 !== 0 ? 'order: 2;' : ''} class="srv-text">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;" data-reveal>
+              <span style="font-family: var(--font-serif); font-size: 0.75rem; color: var(--color-muted); font-weight: 300;">{s.n}</span>
+              <span class="rule"></span>
+            </div>
+            <h2 data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: clamp(1.75rem,3.5vw,2.75rem); font-weight: 300; color: var(--color-ink); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem;">{s.title}</h2>
+            <p data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; color: var(--color-gold); margin-bottom: 1.5rem; font-weight: 300;">{s.tagline}</p>
+            <p data-reveal data-delay="2" style="font-family: var(--font-sans); font-size: 14px; line-height: 1.85; color: var(--color-muted); margin-bottom: 2rem; max-width: 48ch;">{s.desc}</p>
+
+            <!-- Offerings list -->
+            <div data-reveal data-delay="2">
+              <p style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem;">Includes</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem;">
+                {s.offerings.map(item => (
+                  <li style="font-family: var(--font-sans); font-size: 13px; color: var(--color-text); display: flex; align-items: baseline; gap: 0.6rem; line-height: 1.5;">
+                    <span style="color: var(--color-gold); font-size: 10px; flex-shrink: 0;">&#8212;</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Materials tags -->
+            <div data-reveal data-delay="3" style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+              {s.materials.map(m => (
+                <span style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted); border: 1px solid var(--color-border); padding: 0.35rem 0.75rem;">{m}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Image side -->
+          <div data-reveal data-delay="1" style={`overflow: hidden; aspect-ratio: 4/5; position: relative; ${i % 2 !== 0 ? 'order: 1;' : ''}`} class="srv-img">
+            <img
+              src={s.img}
+              alt={s.title}
+              style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s ease;"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CTA DARK -->
+  <section style="background: var(--color-dark); padding-block: clamp(4rem,8vw,7rem);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); text-align: center;">
+      <h2 data-reveal style="font-family: var(--font-serif); font-size: clamp(2rem,5vw,3.5rem); font-weight: 300; color: var(--color-page); letter-spacing: -0.02em; max-width: 28ch; margin-inline: auto; line-height: 1.1; margin-bottom: 1.5rem;">
+        Ready to start a conversation?
+      </h2>
+      <p data-reveal data-delay="1" style="font-family: var(--font-sans); font-size: 14px; color: var(--color-muted); max-width: 40ch; margin-inline: auto; margin-bottom: 2.5rem; line-height: 1.7;">
+        Every engagement begins with listening. Tell us about your site, your needs, and your vision.
+      </p>
+      <a href="/contact" class="btn-primary" style="background: var(--color-gold); color: var(--color-dark);" data-reveal data-delay="2">Enquire Now</a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .srv-img:hover img { transform: scale(1.04); }
+
+  /* Mobile: reset all orders so text always comes first */
+  @media (max-width: 767px) {
+    .srv-grid-ltr .srv-text,
+    .srv-grid-rtl .srv-text { order: 1 !important; }
+    .srv-grid-ltr .srv-img,
+    .srv-grid-rtl .srv-img  { order: 2 !important; }
+  }
+
+  @media (min-width: 768px) {
+    .srv-grid-ltr { grid-template-columns: 1fr 1fr; }
+    .srv-grid-rtl { grid-template-columns: 1fr 1fr; }
+    .srv-grid-rtl .srv-text { order: 2 !important; }
+    .srv-grid-rtl .srv-img  { order: 1 !important; }
+  }
+</style>

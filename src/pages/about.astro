@@ -1,0 +1,194 @@
+---
+import Base from '@/layouts/Base.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<Base
+  title="About & Philosophy"
+  description="Vasthukam's philosophy, origin, and approach to organic, sustainable architecture. Rooted in Thrissur, Kerala since 2006. In the tradition of Laurie Baker and the vernacular masters."
+>
+  <Navigation />
+
+  <!-- ═══ HERO — light page, no bg image ═══════════════════════════════════════ -->
+  <section class="pt-36 pb-16 md:pt-44 md:pb-24" style="background: var(--color-warm);">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div class="flex items-center gap-3 mb-8 anim-fade-in">
+        <span class="rule"></span>
+        <span class="label" style="color: var(--color-muted); font-size: 10px;">Who We Are</span>
+      </div>
+      <h1 class="font-serif anim-fade-up delay-200" style="font-family: var(--font-serif); font-size: clamp(3rem, 8vw, 7rem); font-weight: 300; color: var(--color-ink); line-height: 0.97; letter-spacing: -0.025em; max-width: 14ch;">
+        Grown from<br /><em style="font-style: italic; color: var(--color-gold);">the earth</em>
+      </h1>
+      <p class="mt-8 anim-fade-up delay-400" style="color: var(--color-muted); font-size: 16px; line-height: 1.75; max-width: 48ch;">
+        Since 2006, Vasthukam has built structures that breathe — shaped by climate, material, and the irreducible specificity of place.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ ORIGIN ══════════════════════════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-page);">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+        <!-- Text (left) -->
+        <div>
+          <div class="flex items-center gap-3 mb-8" data-reveal>
+            <span class="rule"></span>
+            <span class="label" style="color: var(--color-muted); font-size: 10px;">Our Origin</span>
+          </div>
+          <h2 class="font-serif mb-8" data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--color-ink); line-height: 1.1;">
+            Born out of<br /><em style="color: var(--color-gold); font-style: italic;">conviction</em>
+          </h2>
+          <div class="space-y-5" data-reveal data-delay="2" style="color: var(--color-muted); font-size: 15px; line-height: 1.8; max-width: 46ch;">
+            <p>Founded in 2006 in Thrissur, Kerala, Vasthukam emerged from one simple conviction: buildings should grow from the land they occupy, respond to the climate they inhabit, and serve the lives of those within.</p>
+            <p>Kerala is a landscape of extraordinary richness — laterite soils, monsoon skies, paddy fields, coconut groves, rivers that shape both geography and culture. This landscape is not backdrop. It is material. It is structure. It is space.</p>
+            <p>In the tradition of Laurie Baker — who made Kerala his home and reimagined how modest materials could produce extraordinary dwellings — we believe architecture has a moral dimension as much as an aesthetic one.</p>
+          </div>
+        </div>
+
+        <!-- Image (right) -->
+        <div class="img-hover" data-reveal data-delay="1">
+          <img
+            src="https://www.vasthukamarchitects.com/images/L1.jpg"
+            alt="Vasthukam project — organic architecture Kerala"
+            class="w-full"
+            style="aspect-ratio: 4/5; object-fit: cover;"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MANIFEST QUOTE ═══════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 border-y" style="background: var(--color-warm); border-color: var(--color-border);">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <blockquote class="max-w-3xl mx-auto text-center" data-reveal>
+        <p class="font-serif" style="font-family: var(--font-serif); font-size: clamp(1.5rem, 4vw, 2.75rem); font-weight: 300; font-style: italic; color: var(--color-ink); line-height: 1.3;">
+          "Nature within nature — where all living beings, surroundings, and their animate and inanimate forms blend into harmony — is the dream of Vasthukam."
+        </p>
+        <footer class="mt-6">
+          <span class="label" style="color: var(--color-muted); font-size: 10px;">The Vasthukam Manifesto</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══ VALUES GRID ═══════════════════════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-page);">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div class="flex items-center gap-3 mb-12" data-reveal>
+        <span class="rule"></span>
+        <span class="label" style="color: var(--color-muted); font-size: 10px;">Core Values</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px" style="background: var(--color-border);">
+        {[
+          { num: '01', title: 'Biophilic Design', body: 'Every space must connect its occupants to the living world — through light, air, water, plant life, and the textures of natural materials.' },
+          { num: '02', title: 'Earth Materials', body: 'Laterite, bamboo, mud brick, lime plaster, reclaimed timber — materials with memory, with provenance, and with low ecological cost.' },
+          { num: '03', title: 'Climate Response', body: "Kerala's tropical climate is not a constraint — it is a collaborator. Every roof, every overhang, every courtyard is shaped by sun, wind, and rain." },
+          { num: '04', title: 'Place Rootedness', body: 'Each project responds to its specific geography, its neighbours, its landscape. We grow buildings from the ground up — never transplanting styles.' },
+        ].map((v, i) => (
+          <div
+            class="group p-8 md:p-12 transition-colors duration-300"
+            style="background: var(--color-page);"
+            data-reveal
+            data-delay={String((i % 2) + 1)}
+          >
+            <p class="label mb-4" style="color: var(--color-gold); font-size: 10px;">{v.num}</p>
+            <h3 class="font-serif mb-4 transition-colors duration-300 group-hover:text-[var(--color-gold)]" style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 300; color: var(--color-ink);">{v.title}</h3>
+            <p style="color: var(--color-muted); font-size: 14px; line-height: 1.75;">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LINEAGE ═══════════════════════════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-warm);">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 items-start">
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-8" data-reveal>
+            <span class="rule"></span>
+            <span class="label" style="color: var(--color-muted); font-size: 10px;">In Their Footsteps</span>
+          </div>
+          <h2 class="font-serif" data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--color-ink); line-height: 1.1;">
+            A lineage<br />of <em style="color: var(--color-gold); font-style: italic;">ideas</em>
+          </h2>
+        </div>
+        <div class="lg:col-span-3" data-reveal data-delay="1">
+          {[
+            { name: 'Laurie Baker', note: 'Brick poetry, low-cost wisdom, deep Kerala roots. Our nearest ancestor.' },
+            { name: 'Balkrishna Doshi', note: 'Architecture as social instrument — rooted in Indian climate and culture.' },
+            { name: 'Frank Lloyd Wright', note: 'Organic unity: the building inseparable from its landscape.' },
+            { name: 'Hassan Fathy', note: 'The revival of vernacular earth architecture as a living tradition.' },
+          ].map((l, i) => (
+            <div
+              class="flex items-start justify-between gap-6 py-5 border-b"
+              style={`border-color: var(--color-border); ${i === 0 ? 'border-top: 1px solid var(--color-border);' : ''}`}
+              data-reveal
+              data-delay={String(i + 1)}
+            >
+              <div>
+                <h3 class="font-serif mb-1" style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 300; color: var(--color-ink);">{l.name}</h3>
+                <p style="color: var(--color-muted); font-size: 13px; line-height: 1.65;">{l.note}</p>
+              </div>
+              <span style="color: var(--color-border); font-size: 20px; flex-shrink: 0; margin-top: 4px;">—</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LOCATION ══════════════════════════════════════════════════════════════════ -->
+  <section class="section section-dark">
+    <div class="container" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-8" data-reveal>
+            <span class="rule"></span>
+            <span class="label" style="color: var(--color-muted); font-size: 10px;">Thrissur, Kerala</span>
+          </div>
+          <h2 class="font-serif mb-6" data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--color-page);">
+            The cultural<br /><em style="color: var(--color-gold); font-style: italic;">capital of Kerala</em>
+          </h2>
+          <div class="space-y-4" data-reveal data-delay="2" style="color: var(--color-muted); font-size: 15px; line-height: 1.8; max-width: 44ch;">
+            <p>Thrissur is Kerala's cultural centre — home to Thrissur Pooram, the state's finest classical arts traditions, and a long history of craftsmanship.</p>
+            <p>Working from here grounds us. The craftspeople, the river systems, the laterite formations, the monsoon logic — these are not abstract references. They are our daily context.</p>
+          </div>
+          <div class="mt-10" data-reveal data-delay="3">
+            <a href="/contact" class="btn-primary" style="background: var(--color-gold); color: var(--color-dark);">Visit Our Studio</a>
+          </div>
+        </div>
+        <div class="img-hover" data-reveal data-delay="1">
+          <img
+            src="https://www.vasthukamarchitects.com/images/L2.jpg"
+            alt="Vasthukam — Thrissur Kerala"
+            class="w-full"
+            style="aspect-ratio: 4/3; object-fit: cover;"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 border-t" style="background: var(--color-page); border-color: var(--color-border);">
+    <div class="container text-center" style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <h2 class="font-serif mb-4" data-reveal style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; color: var(--color-ink);">
+        Ready to begin?
+      </h2>
+      <p class="mb-8" data-reveal data-delay="1" style="color: var(--color-muted); font-size: 15px; max-width: 36ch; margin-inline: auto;">
+        Tell us about your site, your aspirations, your constraints. We'll start by listening.
+      </p>
+      <a href="/contact" class="btn-primary" data-reveal data-delay="2">Get in Touch</a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

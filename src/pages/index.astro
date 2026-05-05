@@ -1,0 +1,247 @@
+---
+import Base from '@/layouts/Base.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+
+const marqueeItems = ['Residential Architecture', 'Sustainable Design', 'Interior Architecture', 'Biophilic Spaces', 'Commercial Design', 'Thrissur, Kerala'];
+---
+
+<Base
+  title="Vasthukam"
+  description="Vasthukam — The Organic Architects. Sustainable, biophilic architecture rooted in Thrissur, Kerala. We build structures that breathe life and exist in harmony with nature."
+>
+  <Navigation />
+
+  <!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+  <section style="position: relative; height: 100svh; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden;">
+    <div style="position: absolute; inset: 0;">
+      <img
+        src="https://www.vasthukamarchitects.com/images/banner2.jpg"
+        alt="Vasthukam — organic architecture in Kerala"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center;"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <!-- Gradient: bottom-heavy for text legibility -->
+      <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,11,9,0.92) 0%, rgba(13,11,9,0.40) 45%, rgba(13,11,9,0.08) 100%);"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,11,9,0.5) 0%, transparent 60%);"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div style="position: absolute; right: clamp(1.25rem,3vw,2.5rem); bottom: 40%; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2;">
+      <span style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,239,229,0.3); writing-mode: vertical-rl;">Scroll</span>
+      <div style="width: 1px; height: 48px; background: linear-gradient(to bottom, transparent, rgba(181,128,42,0.6));"></div>
+    </div>
+
+    <div style="position: relative; z-index: 2; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); padding-bottom: clamp(3rem,7vw,5.5rem); width: 100%;">
+      <div class="anim-fade-in" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+        <span style="display: inline-block; width: 2rem; height: 1px; background: var(--color-gold);"></span>
+        <span style="font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-gold);">The Organic Architects</span>
+      </div>
+      <h1 class="anim-fade-up delay-200" style="font-family: var(--font-serif); font-size: clamp(3.5rem,9vw,8rem); font-weight: 300; color: var(--color-page); line-height: 0.95; letter-spacing: -0.03em; max-width: 14ch; margin-bottom: 2.5rem;">
+        Architecture that breathes with the land
+      </h1>
+      <div class="anim-fade-up delay-400" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <a href="/projects" class="btn-primary">View Our Work</a>
+        <a href="/about" class="btn-ghost">Our Philosophy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MARQUEE ═══════════════════════════════════════════════════════ -->
+  <div style="background: var(--color-dark); border-top: 1px solid var(--color-border-dk); border-bottom: 1px solid var(--color-border-dk); padding: 1rem 0; overflow: hidden;">
+    <div class="marquee-inner">
+      {[...marqueeItems, ...marqueeItems].map((item, i) => (
+        <span style="font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,239,229,0.25); padding-inline: 2.5rem; white-space: nowrap;">
+          {item}
+          <span style="color: var(--color-gold); margin-left: 2.5rem;">&#8212;</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- ══ MANIFESTO ═════════════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-page);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div style="display: grid; grid-template-columns: 1fr; gap: clamp(3rem,6vw,5rem);" class="md:two-col-manifesto">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;" data-reveal>
+            <span class="rule"></span>
+            <span class="label">Philosophy</span>
+          </div>
+          <h2 data-reveal data-delay="1" style="font-family: var(--font-serif); font-size: clamp(2rem,4.5vw,3.5rem); font-weight: 300; color: var(--color-ink); line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch;">
+            We do not impose form on a site — we discover the form that was already there.
+          </h2>
+        </div>
+        <div data-reveal data-delay="2" style="display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem;">
+          <p style="font-family: var(--font-sans); font-size: 15px; line-height: 1.85; color: var(--color-muted);">
+            Every project begins with listening. To the land, to the light, to the people who will inhabit the space. We study Kerala's vernacular architecture not to replicate it, but to understand its logic — and apply that logic to the problems of today.
+          </p>
+          <p style="font-family: var(--font-sans); font-size: 15px; line-height: 1.85; color: var(--color-muted);">
+            Laterite, bamboo, lime plaster, reclaimed timber — these are not aesthetic choices. They are ethical ones. Low carbon, locally sourced, and rich with the memory of place.
+          </p>
+          <a href="/about" class="link-underline" style="color: var(--color-gold); width: fit-content; margin-top: 0.5rem;">Read Our Philosophy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══════════════════════════════════════════════════════════ -->
+  <div style="background: var(--color-warm); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); padding-block: 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;" class="sm:four-col-stats">
+      {[
+        { n: '18+', l: 'Years Practice' },
+        { n: '120+', l: 'Projects Built' },
+        { n: '100%', l: 'Sustainable' },
+        { n: 'Thrissur', l: 'Kerala, India' },
+      ].map((s, i) => (
+        <div data-reveal data-delay={String(i + 1)} style={`padding: 1.5rem clamp(1rem,3vw,2rem); ${i > 0 ? 'border-left: 1px solid var(--color-border);' : ''} ${i > 1 ? 'border-top: 1px solid var(--color-border);' : ''}`}>
+          <p style="font-family: var(--font-serif); font-size: clamp(1.75rem,3.5vw,2.75rem); font-weight: 300; color: var(--color-ink); letter-spacing: -0.02em; line-height: 1;">{s.n}</p>
+          <p style="font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-top: 0.4rem;">{s.l}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ══ PROJECTS PREVIEW ═════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-page);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2rem,4vw,3.5rem);" data-reveal>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <span class="rule"></span>
+            <span class="label">Selected Work</span>
+          </div>
+          <h2 style="font-family: var(--font-serif); font-size: clamp(2rem,4vw,3rem); font-weight: 300; color: var(--color-ink); letter-spacing: -0.02em; line-height: 1.05;">Recent Projects</h2>
+        </div>
+        <a href="/projects" class="link-underline" style="color: var(--color-muted); flex-shrink: 0;">View all</a>
+      </div>
+
+      <!-- 2-col grid, offset second col -->
+      <div class="projects-preview-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border);">
+        {[
+          { img: 'https://www.vasthukamarchitects.com/images/L1.jpg', title: 'Earth & Light Residence', cat: 'Residential', loc: 'Thrissur' },
+          { img: 'https://www.vasthukamarchitects.com/images/L2.jpg', title: 'The Canopy Studio', cat: 'Commercial', loc: 'Palakkad' },
+          { img: 'https://www.vasthukamarchitects.com/images/L3.jpg', title: 'Riverine Retreat', cat: 'Hospitality', loc: 'Chalakudy' },
+          { img: 'https://www.vasthukamarchitects.com/images/L4.jpg', title: 'The Clay Pavilion', cat: 'Institutional', loc: 'Thrissur' },
+        ].map((p, i) => (
+          <a
+            href="/projects"
+            data-reveal
+            data-delay={String((i % 2) + 1)}
+            style={`display: block; background: var(--color-page); overflow: hidden; position: relative; text-decoration: none; ${i === 1 ? 'margin-top: clamp(3rem,6vw,5rem);' : ''} ${i === 2 ? 'margin-top: calc(-1 * clamp(3rem,6vw,5rem));' : ''}`}
+            class="project-preview-card"
+          >
+            <div style="overflow: hidden; aspect-ratio: 4/3;">
+              <img
+                src={p.img}
+                alt={p.title}
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div style="padding: 1.25rem 1.5rem 1.75rem;">
+              <p style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.4rem;">{p.cat} &mdash; {p.loc}</p>
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 300; color: var(--color-ink); letter-spacing: -0.01em; line-height: 1.2;">{p.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ═══════════════════════════════════════════════════════ -->
+  <section class="section" style="background: var(--color-warm); border-top: 1px solid var(--color-border);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: clamp(2.5rem,5vw,4rem);" data-reveal>
+        <span class="rule"></span>
+        <span class="label">What We Do</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--color-border);">
+        {[
+          ['Residential Architecture', 'Homes grown from the land — laterite, timber, courtyard, light.'],
+          ['Commercial Design', 'Workplaces that project values and endure beyond trends.'],
+          ['Interior Architecture', 'Inside made inseparable from outside; materials that transition without seam.'],
+          ['Sustainable Consulting', 'Elevating any project\u2019s environmental performance through passive design.'],
+        ].map(([title, desc], i) => (
+          <a href="/services" data-reveal data-delay={String(i + 1)} style="display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none;" class="service-row">
+            <span style="font-family: var(--font-serif); font-size: 0.8rem; color: var(--color-muted); font-weight: 300;">0{i+1}</span>
+            <div>
+              <p style="font-family: var(--font-serif); font-size: clamp(1rem,2.2vw,1.3rem); font-weight: 300; color: var(--color-ink); margin-bottom: 0.25rem; line-height: 1.3;">{title}</p>
+              <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-muted); line-height: 1.6;">{desc}</p>
+            </div>
+            <span style="font-family: var(--font-sans); font-size: 18px; color: var(--color-muted); transition: transform 0.3s; display: none;" class="srv-arrow md:block">&#8594;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ═══════════════════════════════════════════════════════════ -->
+  <section style="position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: center;">
+    <div style="position: absolute; inset: 0;">
+      <img
+        src="https://www.vasthukamarchitects.com/images/banner4.jpg"
+        alt="Vasthukam architecture"
+        style="width: 100%; height: 100%; object-fit: cover;"
+        loading="lazy"
+        decoding="async"
+      />
+      <div style="position: absolute; inset: 0; background: rgba(13,11,9,0.78);"></div>
+    </div>
+    <div style="position: relative; z-index: 2; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); padding-block: clamp(4rem,8vw,7rem); width: 100%;">
+      <div data-reveal style="max-width: 32ch;">
+        <p style="font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-gold); margin-bottom: 1.5rem;">Start a Project</p>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(2rem,5vw,3.75rem); font-weight: 300; color: var(--color-page); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 2.5rem;">
+          Every project begins with a single conversation.
+        </h2>
+        <a href="/contact" class="btn-primary" style="background: var(--color-gold); color: var(--color-dark);" data-reveal data-delay="1">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .project-preview-card:hover img {
+    transform: scale(1.05);
+  }
+  .service-row:hover .srv-arrow {
+    transform: translateX(4px);
+    color: var(--color-gold) !important;
+  }
+  .service-row:hover p:first-child {
+    color: var(--color-gold) !important;
+  }
+
+  /* ── Mobile resets ───────────────────────── */
+  @media (max-width: 639px) {
+    /* collapse project stagger grid to single col */
+    .projects-preview-grid {
+      grid-template-columns: 1fr !important;
+      background: transparent !important;
+    }
+    /* remove stagger offsets on mobile */
+    .projects-preview-grid a {
+      margin-top: 0 !important;
+      border-bottom: 1px solid var(--color-border);
+    }
+    /* hide arrow in service rows */
+    .srv-arrow { display: none !important; }
+  }
+
+  /* ── sm breakpoint (640px) ───────────────── */
+  @media (min-width: 640px) {
+    .sm\:four-col-stats { grid-template-columns: repeat(4, 1fr) !important; }
+  }
+
+  /* ── md breakpoint (768px) ───────────────── */
+  @media (min-width: 768px) {
+    .md\:two-col-manifesto { grid-template-columns: 1fr 1fr; }
+    .srv-arrow.md\:block   { display: block !important; }
+  }
+</style>

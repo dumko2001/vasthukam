@@ -1,0 +1,167 @@
+---
+const links = [
+  { href: '/about',    label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/services', label: 'Services' },
+  { href: '/contact',  label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header
+  id="site-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+  style="background: transparent;"
+>
+  <div
+    style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem;"
+  >
+    <!-- Logo -->
+    <a href="/" aria-label="Vasthukam home" style="display: flex; flex-direction: column; line-height: 1; text-decoration: none; gap: 0.2rem;">
+      <span id="nav-logo-main" style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 300; letter-spacing: -0.01em; transition: color 0.4s; color: var(--color-page);">Vasthukam</span>
+      <span id="nav-logo-sub" style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; transition: color 0.4s; color: rgba(245,239,229,0.5);">The Organic Architects</span>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="Main navigation">
+      {links.map(l => (
+        <a
+          href={l.href}
+          id={`nav-link-${l.label.toLowerCase()}`}
+          style="font-family: var(--font-sans); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; text-decoration: none; color: rgba(245,239,229,0.7);"
+          class:list={["nav-link", path === l.href || (l.href !== '/' && path.startsWith(l.href)) ? "nav-link-active" : ""]}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- CTA + burger -->
+    <div class="flex items-center gap-4">
+      <a
+        href="/contact"
+        id="nav-cta"
+        style="display: none; font-family: var(--font-sans); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.6rem 1.4rem; border: 1px solid rgba(245,239,229,0.35); color: var(--color-page); text-decoration: none; transition: border-color 0.3s, background 0.3s;"
+        class="hidden md:inline-flex"
+      >
+        Enquire
+      </a>
+      <button
+        id="nav-burger"
+        aria-label="Open menu"
+        aria-expanded="false"
+        class="md:hidden flex flex-col gap-[5px] p-1"
+        style="background: none; border: none; cursor: pointer;"
+      >
+        <span class="burger-bar" style="display: block; width: 24px; height: 1px; background: var(--color-page); transition: all 0.35s;"></span>
+        <span class="burger-bar" style="display: block; width: 18px; height: 1px; background: var(--color-page); transition: all 0.35s;"></span>
+        <span class="burger-bar" style="display: block; width: 24px; height: 1px; background: var(--color-page); transition: all 0.35s;"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile overlay -->
+<div
+  id="nav-mobile"
+  aria-hidden="true"
+  style="position: fixed; inset: 0; z-index: 40; background: var(--color-dark); display: flex; flex-direction: column; justify-content: center; padding-inline: var(--gutter); transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.77,0,0.175,1);"
+>
+  <nav style="display: flex; flex-direction: column; gap: 0.25rem;">
+    {links.map((l, i) => (
+      <a
+        href={l.href}
+        style={`font-family: var(--font-serif); font-size: clamp(2.5rem,8vw,4.5rem); font-weight: 300; color: var(--color-page); text-decoration: none; opacity: 0.25; transition: opacity 0.3s; padding-block: 0.4rem; transition-delay: ${i * 0.07}s;`}
+        class="mobile-nav-item"
+      >
+        {l.label}
+      </a>
+    ))}
+  </nav>
+  <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-border-dk);">
+    <a href="tel:+919400721314" style="display: block; font-family: var(--font-sans); font-size: 13px; color: rgba(245,239,229,0.4); margin-bottom: 0.5rem;">+91 94007 21314</a>
+    <a href="mailto:mail@vasthukamarchitects.com" style="display: block; font-family: var(--font-sans); font-size: 13px; color: rgba(245,239,229,0.4);">mail@vasthukamarchitects.com</a>
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  var nav     = document.getElementById('site-nav');
+  var logo    = document.getElementById('nav-logo-main');
+  var sub     = document.getElementById('nav-logo-sub');
+  var cta     = document.getElementById('nav-cta');
+  var burger  = document.getElementById('nav-burger');
+  var mobile  = document.getElementById('nav-mobile');
+  var bars    = document.querySelectorAll('.burger-bar');
+  var links   = document.querySelectorAll('.nav-link');
+  var isHome  = window.location.pathname === '/';
+  var mOpen   = false;
+
+  function setScrolled(s) {
+    if (s) {
+      nav.style.background  = 'rgba(245,239,229,0.97)';
+      nav.style.boxShadow   = '0 1px 0 rgba(14,12,9,0.06)';
+      nav.style.backdropFilter = 'blur(12px)';
+      if (logo) logo.style.color = 'var(--color-ink)';
+      if (sub)  sub.style.color  = 'var(--color-muted)';
+      links.forEach(function(l){ l.style.color = 'var(--color-muted)'; });
+      bars.forEach(function(b){ b.style.background = 'var(--color-ink)'; });
+      if (cta) { cta.style.borderColor = 'var(--color-border)'; cta.style.color = 'var(--color-ink)'; }
+    } else {
+      if (!isHome) {
+        nav.style.background = 'rgba(245,239,229,0.97)';
+        nav.style.boxShadow  = '0 1px 0 rgba(14,12,9,0.06)';
+        nav.style.backdropFilter = 'blur(12px)';
+        if (logo) logo.style.color = 'var(--color-ink)';
+        if (sub)  sub.style.color  = 'var(--color-muted)';
+        links.forEach(function(l){ l.style.color = 'var(--color-muted)'; });
+        bars.forEach(function(b){ b.style.background = 'var(--color-ink)'; });
+        if (cta) { cta.style.borderColor = 'var(--color-border)'; cta.style.color = 'var(--color-ink)'; }
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.boxShadow  = 'none';
+        nav.style.backdropFilter = 'none';
+        if (logo) logo.style.color = 'var(--color-page)';
+        if (sub)  sub.style.color  = 'rgba(245,239,229,0.5)';
+        links.forEach(function(l){ l.style.color = 'rgba(245,239,229,0.7)'; });
+        bars.forEach(function(b){ b.style.background = 'var(--color-page)'; });
+        if (cta) { cta.style.borderColor = 'rgba(245,239,229,0.35)'; cta.style.color = 'var(--color-page)'; }
+      }
+    }
+  }
+
+  setScrolled(false);
+
+  window.addEventListener('scroll', function () {
+    setScrolled(window.scrollY > 60);
+  }, { passive: true });
+
+  function toggleMobile() {
+    mOpen = !mOpen;
+    burger.setAttribute('aria-expanded', String(mOpen));
+    mobile.setAttribute('aria-hidden', String(!mOpen));
+    mobile.style.transform = mOpen ? 'translateX(0)' : 'translateX(100%)';
+    document.body.style.overflow = mOpen ? 'hidden' : '';
+    if (mOpen) {
+      bars[0].style.transform = 'translateY(6px) rotate(45deg)';
+      bars[1].style.opacity   = '0';
+      bars[2].style.transform = 'translateY(-6px) rotate(-45deg)';
+    } else {
+      bars[0].style.transform = '';
+      bars[1].style.opacity   = '1';
+      bars[2].style.transform = '';
+    }
+  }
+
+  if (burger) burger.addEventListener('click', toggleMobile);
+
+  document.querySelectorAll('.mobile-nav-item').forEach(function(a) {
+    a.addEventListener('click', function() { if (mOpen) toggleMobile(); });
+  });
+
+  // Active highlight
+  document.querySelectorAll('.nav-link-active').forEach(function(l) {
+    l.style.color = window.scrollY > 60 || !isHome ? 'var(--color-ink)' : 'var(--color-page)';
+  });
+})();
+</script>

@@ -1,0 +1,138 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  pageType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = 'Vasthukam — The Organic Architects. Award-winning sustainable, biophilic architecture from Thrissur, Kerala. Specialising in residential, commercial, and institutional design rooted in nature.',
+  image = 'https://www.vasthukamarchitects.com/images/banner2.jpg',
+  canonical,
+  pageType = 'website',
+} = Astro.props;
+
+const siteUrl  = 'https://vasthukamarchitects.com';
+const pageUrl  = canonical || new URL(Astro.url.pathname, siteUrl).href;
+const fullTitle = title === 'Vasthukam'
+  ? 'Vasthukam — The Organic Architects | Thrissur, Kerala'
+  : `${title} | Vasthukam — Organic Architects, Kerala`;
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ArchitectureFirm",
+      "@id": `${siteUrl}/#firm`,
+      "name": "Vasthukam Architects",
+      "alternateName": "Vasthukam — The Organic Architects",
+      "description": "Award-winning organic and sustainable architecture firm based in Thrissur, Kerala, India. Specialising in biophilic residential, commercial, hospitality, and institutional design.",
+      "url": siteUrl,
+      "telephone": ["+914872382490", "+919400721314"],
+      "email": "mail@vasthukamarchitects.com",
+      "foundingDate": "2006",
+      "areaServed": { "@type": "State", "name": "Kerala" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Revathy Complex, Civil Lane, West Fort",
+        "addressLocality": "Thrissur",
+        "addressRegion": "Kerala",
+        "postalCode": "680004",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "10.5276",
+        "longitude": "76.2144"
+      },
+      "openingHours": "Mo-Sa 09:30-18:00",
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "url": siteUrl,
+      "name": "Vasthukam Architects",
+      "publisher": { "@id": `${siteUrl}/#firm` }
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en-IN" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5EFE5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
+
+    <!-- Primary SEO -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Vasthukam Architects" />
+    <meta name="geo.region" content="IN-KL" />
+    <meta name="geo.placename" content="Thrissur" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={pageType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image.startsWith('http') ? image : `${siteUrl}${image}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="Vasthukam Architects" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.startsWith('http') ? image : `${siteUrl}${image}`} />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Cormorant Garamond: editorial serif · Jost: clean geometric sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <slot />
+
+    <!-- Scroll-reveal: IntersectionObserver -->
+    <script is:inline>
+      (function () {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.07, rootMargin: '0px 0px -50px 0px' }
+        );
+        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
+</html>

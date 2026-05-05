@@ -1,0 +1,206 @@
+---
+import Base from '@/layouts/Base.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+
+const projects = [
+  {
+    id: 'residence-01',
+    title: 'Earth & Light Residence',
+    cat: 'Residential',
+    year: '2024',
+    loc: 'Thrissur, Kerala',
+    area: '4,200 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L1.jpg',
+    desc: 'A home grown from the land itself. Laterite walls, sloping roofs, and courtyards that breathe with the monsoon.',
+  },
+  {
+    id: 'studio-01',
+    title: 'The Canopy Studio',
+    cat: 'Commercial',
+    year: '2023',
+    loc: 'Palakkad, Kerala',
+    area: '8,600 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L2.jpg',
+    desc: 'A creative workspace sheltered under a living canopy of bamboo and steel, blending productivity with nature.',
+  },
+  {
+    id: 'retreat-01',
+    title: 'Riverine Retreat',
+    cat: 'Hospitality',
+    year: '2023',
+    loc: 'Chalakudy, Kerala',
+    area: '12,000 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L3.jpg',
+    desc: 'An eco-resort in dialogue with the Chalakudy river, where structure dissolves into landscape.',
+  },
+  {
+    id: 'pavilion-01',
+    title: 'The Clay Pavilion',
+    cat: 'Institutional',
+    year: '2022',
+    loc: 'Thrissur, Kerala',
+    area: '3,800 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L4.jpg',
+    desc: 'A community cultural centre built almost entirely from locally sourced clay brick and timber.',
+  },
+  {
+    id: 'residence-02',
+    title: 'Lotus House',
+    cat: 'Residential',
+    year: '2022',
+    loc: 'Palakkad, Kerala',
+    area: '5,100 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L2.jpg',
+    desc: 'A family home centred on a reflective water courtyard that cools and illuminates every surrounding room.',
+  },
+  {
+    id: 'studio-02',
+    title: 'Forest Office',
+    cat: 'Commercial',
+    year: '2021',
+    loc: 'Wayanad, Kerala',
+    area: '6,400 sq ft',
+    img: 'https://www.vasthukamarchitects.com/images/L1.jpg',
+    desc: 'A corporate campus embedded in a working coffee plantation, with roofs of turf and walls of reclaimed timber.',
+  },
+];
+
+const cats = ['All', 'Residential', 'Commercial', 'Hospitality', 'Institutional'];
+---
+
+<Base
+  title="Projects"
+  description="Vasthukam portfolio: organic, sustainable architecture across Kerala. Residential, commercial, hospitality, and institutional."
+>
+  <Navigation />
+
+  <!-- HERO -->
+  <section style="padding-top: clamp(7rem,15vw,11rem); padding-bottom: clamp(3rem,6vw,5rem); background: var(--color-warm); border-bottom: 1px solid var(--color-border);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;" class="anim-fade-in">
+        <span class="rule"></span>
+        <span class="label">Selected Work</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: end;" class="md:projects-hero-grid">
+        <h1 class="anim-fade-up delay-100" style="font-family: var(--font-serif); font-size: clamp(3.5rem,9vw,8rem); font-weight: 300; color: var(--color-ink); line-height: 0.92; letter-spacing: -0.03em;">
+          Our<br /><em style="font-style: italic; color: var(--color-gold);">Projects</em>
+        </h1>
+        <p class="anim-fade-up delay-300" style="font-family: var(--font-sans); font-size: 15px; line-height: 1.75; color: var(--color-muted); max-width: 38ch; padding-bottom: 0.5rem;">
+          From intimate homes to campus-scale work &mdash; every project grows from the specificity of its site.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER + GRID -->
+  <section class="section" style="background: var(--color-page);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter);">
+
+      <!-- Filter bar -->
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(2.5rem,5vw,4rem); padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border);">
+        {cats.map((c, i) => (
+          <button
+            class="filter-btn"
+            data-cat={c}
+            style={`font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.55rem 1.25rem; border: 1px solid ${i === 0 ? 'var(--color-ink)' : 'var(--color-border)'}; color: ${i === 0 ? 'var(--color-ink)' : 'var(--color-muted)'}; background: transparent; cursor: pointer; transition: all 0.25s;`}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
+      <!-- 2-column staggered grid -->
+      <div id="proj-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border);">
+        {projects.map((p, i) => (
+          <article
+            class="proj-card"
+            data-cat={p.cat}
+            data-reveal
+            data-delay={String((i % 2) + 1)}
+            style={`background: var(--color-page); overflow: hidden; ${i % 4 === 1 || i % 4 === 2 ? 'margin-top: clamp(2rem,4vw,4rem);' : ''}`}
+          >
+            <div style="overflow: hidden; aspect-ratio: 4/3;">
+              <img
+                src={p.img}
+                alt={p.title}
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div style="padding: 1.25rem 1.5rem 2rem;">
+              <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem;">
+                <span style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gold);">{p.cat}</span>
+                <span style="width: 1px; height: 10px; background: var(--color-border); display: inline-block;"></span>
+                <span style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.12em; color: var(--color-muted);">{p.year}</span>
+                <span style="width: 1px; height: 10px; background: var(--color-border); display: inline-block;"></span>
+                <span style="font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.12em; color: var(--color-muted);">{p.area}</span>
+              </div>
+              <h2 style="font-family: var(--font-serif); font-size: clamp(1.1rem,2vw,1.5rem); font-weight: 300; color: var(--color-ink); letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 0.5rem;">{p.title}</h2>
+              <p style="font-family: var(--font-sans); font-size: 12px; line-height: 1.65; color: var(--color-muted);">{p.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: var(--color-dark); padding-block: clamp(4rem,8vw,7rem); border-top: 1px solid var(--color-border-dk);">
+    <div style="max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); text-align: center;">
+      <h2 data-reveal style="font-family: var(--font-serif); font-size: clamp(2rem,5vw,3.5rem); font-weight: 300; color: var(--color-page); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; max-width: 26ch; margin-inline: auto;">
+        Have a project in mind?
+      </h2>
+      <p data-reveal data-delay="1" style="font-family: var(--font-sans); font-size: 14px; line-height: 1.75; color: var(--color-muted); max-width: 36ch; margin-inline: auto; margin-bottom: 2.5rem;">
+        We work across Kerala and beyond. Every project, regardless of scale, receives the same rigour and care.
+      </p>
+      <a href="/contact" class="btn-primary" style="background: var(--color-gold); color: var(--color-dark);" data-reveal data-delay="2">
+        Discuss Your Project
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .proj-card:hover img { transform: scale(1.05); }
+
+  @media (max-width: 600px) {
+    #proj-grid { grid-template-columns: 1fr; }
+    .proj-card { margin-top: 0 !important; }
+  }
+
+  @media (min-width: 768px) {
+    .md\:projects-hero-grid { grid-template-columns: auto 1fr; align-items: end; }
+  }
+</style>
+
+<script is:inline>
+  var btns  = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.proj-card');
+
+  function activate(btn) {
+    btns.forEach(function(b) {
+      b.style.borderColor = 'var(--color-border)';
+      b.style.color       = 'var(--color-muted)';
+    });
+    btn.style.borderColor = 'var(--color-ink)';
+    btn.style.color       = 'var(--color-ink)';
+  }
+
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activate(btn);
+      var cat = btn.dataset.cat;
+      cards.forEach(function(card) {
+        var show = cat === 'All' || card.dataset.cat === cat;
+        card.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  if (btns.length) activate(btns[0]);
+</script>
